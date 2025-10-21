@@ -609,7 +609,6 @@ export default function Warehouse() {
   const [supplierInput, setSupplierInput] = useState<string>("");
   const [editSupplierInput, setEditSupplierInput] = useState<string>("");
   const [skuBuffer, setSkuBuffer] = useState<string>("");
-  const [showAlertCards, setShowAlertCards] = useState(true);
   const skuTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { toast } = useToast();
   const accessToken = useAuthStore((s) => s.accessToken);
@@ -4715,7 +4714,7 @@ export default function Warehouse() {
                 <div className="space-y-1">
                   <div>📍 {selectedProduct.location || "N/A"}</div>
                   <div>
-                    ���� {t("warehouse.created")}: {selectedProduct.createdAt}
+                    📅 {t("warehouse.created")}: {selectedProduct.createdAt}
                   </div>
                   {selectedProduct.expiryDate && (
                     <div>
