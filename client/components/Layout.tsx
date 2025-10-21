@@ -131,6 +131,8 @@ export default function Layout({ children }: LayoutProps) {
   }, [openChat]);
 
   useEffect(() => {
+    let lastScrollYRef = 0;
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
@@ -140,17 +142,17 @@ export default function Layout({ children }: LayoutProps) {
         return;
       }
 
-      if (currentScrollY > lastScrollY && currentScrollY > 50) {
+      if (currentScrollY > lastScrollYRef && currentScrollY > 50) {
         setShowHeader(false);
       } else {
         setShowHeader(true);
       }
-      setLastScrollY(currentScrollY);
+      lastScrollYRef = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
