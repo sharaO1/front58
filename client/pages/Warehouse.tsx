@@ -2930,11 +2930,7 @@ export default function Warehouse() {
       </Dialog>
 
       {/* Summary Cards */}
-      <div
-        className={`transition-all duration-300 overflow-hidden ${
-          showAlertCards ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
+      {showAlertCards && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -3021,7 +3017,7 @@ export default function Warehouse() {
             </CardContent>
           </Card>
         </div>
-      </div>
+      )}
 
       <Tabs defaultValue="inventory" className="space-y-4">
         <TabsList>
