@@ -1483,12 +1483,17 @@ export default function Warehouse() {
 
   // Handle scroll to hide alert cards (only hide, don't show again until top)
   useEffect(() => {
+    let lastAlertStateRef = true;
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+      const shouldShowCards = currentScrollY < 10;
 
-      // Only show cards if at the very top (scrollY < 10)
-      // Once hidden by scrolling, cards stay hidden
-      setShowAlertCards(currentScrollY < 10);
+      // Only update state if it actually changes
+      if (shouldShowCards !== lastAlertStateRef) {
+        setShowAlertCards(shouldShowCards);
+        lastAlertStateRef = shouldShowCards;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
