@@ -148,10 +148,29 @@ export default function Layout({ children }: LayoutProps) {
         return;
       }
 
-      // Minimum scroll distance to trigger header hide/show
-      const scrollThreshold = 10;
+      // Check if near bottom of page (within 100px)
+      const scrollHeight = document.documentElement.scrollHeight;
+      const viewportHeight = window.innerHeight;
+      const distanceFromBottom = scrollHeight - (currentScrollY + viewportHeight);
+      const isNearBottom = distanceFromBottom < 100;
 
       if (ticking) return;
+
+      // Always show header when near bottom to prevent jumping
+      if (isNearBottom) {
+        if (showHeader === false) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            setShowHeader(true);
+            ticking = false;
+          });
+        }
+        lastScrollYRef = currentScrollY;
+        return;
+      }
+
+      // Minimum scroll distance to trigger header hide/show
+      const scrollThreshold = 10;
 
       if (
         currentScrollY > lastScrollYRef &&
@@ -179,7 +198,7 @@ export default function Layout({ children }: LayoutProps) {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [showHeader]);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
