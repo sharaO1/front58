@@ -128,7 +128,6 @@ export default function Layout({ children }: LayoutProps) {
     }
   }, [openChat]);
 
-
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Enhanced Sidebar with Glassmorphism */}
@@ -346,9 +345,7 @@ export default function Layout({ children }: LayoutProps) {
         onClick={handleMainAreaClick}
       >
         {/* Enhanced Header */}
-        <header
-          className="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-gray-900/80 border-b border-gray-200/50 dark:border-gray-700/50 shadow-business"
-        >
+        <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-gray-900/80 border-b border-gray-200/50 dark:border-gray-700/50 shadow-business">
           <div className="flex items-center gap-6 px-6 py-4">
             <Button
               variant="ghost"
@@ -431,16 +428,12 @@ export default function Layout({ children }: LayoutProps) {
         </header>
 
         {/* Page content - mobile-optimized padding */}
-        <main
-          className="overflow-x-hidden p-4 pb-24 md:p-6 md:pb-6"
-        >
+        <main className="overflow-x-hidden p-4 pb-24 md:p-6 md:pb-6">
           {children}
         </main>
 
         {/* Mobile bottom navigation */}
-        <footer
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/60 dark:border-gray-700/60 bg-white/90 dark:bg-gray-900/90 backdrop-blur supports-[backdrop-filter]:bg-white/60 lg:hidden"
-        >
+        <footer className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/60 dark:border-gray-700/60 bg-white/90 dark:bg-gray-900/90 backdrop-blur supports-[backdrop-filter]:bg-white/60 lg:hidden">
           <nav className="grid grid-cols-5 h-16">
             {[
               {

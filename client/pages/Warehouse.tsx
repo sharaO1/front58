@@ -1479,7 +1479,6 @@ export default function Warehouse() {
     };
   }, [products, skuBuffer, toast, t]);
 
-
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
