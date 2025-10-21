@@ -439,10 +439,7 @@ export default function Layout({ children }: LayoutProps) {
 
         {/* Mobile bottom navigation */}
         <footer
-          className={cn(
-            "fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/60 dark:border-gray-700/60 bg-white/90 dark:bg-gray-900/90 backdrop-blur supports-[backdrop-filter]:bg-white/60 lg:hidden transition-transform duration-300 ease-in-out",
-            !showHeader ? "translate-y-full" : "translate-y-0",
-          )}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200/60 dark:border-gray-700/60 bg-white/90 dark:bg-gray-900/90 backdrop-blur supports-[backdrop-filter]:bg-white/60 lg:hidden"
         >
           <nav className="grid grid-cols-5 h-16">
             {[
