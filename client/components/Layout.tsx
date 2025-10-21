@@ -131,74 +131,27 @@ export default function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     let lastScrollYRef = 0;
-    let ticking = false;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
 
       if (isDesktop) {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(() => {
-            setShowHeader(true);
-            ticking = false;
-          });
-        }
+        setShowHeader(true);
         return;
       }
 
-      // Check if near bottom of page (within 100px)
-      const scrollHeight = document.documentElement.scrollHeight;
-      const viewportHeight = window.innerHeight;
-      const distanceFromBottom = scrollHeight - (currentScrollY + viewportHeight);
-      const isNearBottom = distanceFromBottom < 100;
-
-      if (ticking) return;
-
-      // Always show header when near bottom to prevent jumping
-      if (isNearBottom) {
-        if (showHeader === false) {
-          ticking = true;
-          requestAnimationFrame(() => {
-            setShowHeader(true);
-            ticking = false;
-          });
-        }
-        lastScrollYRef = currentScrollY;
-        return;
+      if (currentScrollY > lastScrollYRef && currentScrollY > 50) {
+        setShowHeader(false);
+      } else {
+        setShowHeader(true);
       }
-
-      // Minimum scroll distance to trigger header hide/show
-      const scrollThreshold = 10;
-
-      if (
-        currentScrollY > lastScrollYRef &&
-        currentScrollY > 50 &&
-        currentScrollY - lastScrollYRef > scrollThreshold
-      ) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          setShowHeader(false);
-          ticking = false;
-        });
-      } else if (
-        currentScrollY < lastScrollYRef &&
-        lastScrollYRef - currentScrollY > scrollThreshold
-      ) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          setShowHeader(true);
-          ticking = false;
-        });
-      }
-
       lastScrollYRef = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [showHeader]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
