@@ -1480,26 +1480,6 @@ export default function Warehouse() {
     };
   }, [products, skuBuffer, toast, t]);
 
-  // Handle scroll to hide alert cards (only hide, don't show again until top)
-  useEffect(() => {
-    let lastAlertStateRef = true;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const shouldShowCards = currentScrollY < 10;
-
-      // Only update state if it actually changes
-      if (shouldShowCards !== lastAlertStateRef) {
-        setShowAlertCards(shouldShowCards);
-        lastAlertStateRef = shouldShowCards;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
@@ -4735,7 +4715,7 @@ export default function Warehouse() {
                 <div className="space-y-1">
                   <div>📍 {selectedProduct.location || "N/A"}</div>
                   <div>
-                    📅 {t("warehouse.created")}: {selectedProduct.createdAt}
+                    ���� {t("warehouse.created")}: {selectedProduct.createdAt}
                   </div>
                   {selectedProduct.expiryDate && (
                     <div>
