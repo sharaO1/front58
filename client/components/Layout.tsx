@@ -131,25 +131,53 @@ export default function Layout({ children }: LayoutProps) {
 
   useEffect(() => {
     let lastScrollYRef = 0;
+    let ticking = false;
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
 
       if (isDesktop) {
-        setShowHeader(true);
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            setShowHeader(true);
+            ticking = false;
+          });
+        }
         return;
       }
 
-      if (currentScrollY > lastScrollYRef && currentScrollY > 50) {
-        setShowHeader(false);
-      } else {
-        setShowHeader(true);
+      // Minimum scroll distance to trigger header hide/show
+      const scrollThreshold = 10;
+
+      if (ticking) return;
+
+      if (
+        currentScrollY > lastScrollYRef &&
+        currentScrollY > 50 &&
+        currentScrollY - lastScrollYRef > scrollThreshold
+      ) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          setShowHeader(false);
+          ticking = false;
+        });
+      } else if (
+        currentScrollY < lastScrollYRef &&
+        lastScrollYRef - currentScrollY > scrollThreshold
+      ) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          setShowHeader(true);
+          ticking = false;
+        });
       }
+
       lastScrollYRef = currentScrollY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
