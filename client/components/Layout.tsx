@@ -432,11 +432,7 @@ export default function Layout({ children }: LayoutProps) {
 
         {/* Page content - mobile-optimized padding */}
         <main
-          className={cn(
-            "overflow-x-hidden transition-all duration-300",
-            "p-4 pb-24 md:p-6 md:pb-6",
-            !showHeader && "lg:hidden" ? "pb-6" : "",
-          )}
+          className="overflow-x-hidden p-4 pb-24 md:p-6 md:pb-6"
         >
           {children}
         </main>
