@@ -128,29 +128,6 @@ export default function Layout({ children }: LayoutProps) {
     }
   }, [openChat]);
 
-  useEffect(() => {
-    let lastScrollYRef = 0;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-
-      if (isDesktop) {
-        setShowHeader(true);
-        return;
-      }
-
-      if (currentScrollY > lastScrollYRef && currentScrollY > 50) {
-        setShowHeader(false);
-      } else {
-        setShowHeader(true);
-      }
-      lastScrollYRef = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
